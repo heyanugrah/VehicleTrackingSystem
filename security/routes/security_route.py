@@ -1,11 +1,11 @@
 import jwt
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from schemas import  schema
+from security.schemas import  schema
 from fastapi import FastAPI, Depends, HTTPException, status, APIRouter
 from sqlalchemy.orm import Session
 from database import engine, get_db
 from  security.models import security_model
-from services.security_service import get_password_hash, verify_password, create_access_token, SECRET_KEY, ALGORITHM
+from  security.services.security_service import get_password_hash, verify_password, create_access_token, SECRET_KEY, ALGORITHM
 
 router = APIRouter(tags=["Security"])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")

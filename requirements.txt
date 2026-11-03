@@ -6,3 +6,5 @@ pydantic-settings
 bcrypt
 PyJWT
 pymysql
+python-multipart
+websockets
