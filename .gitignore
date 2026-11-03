@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+
+# IDE settings
+.idea/
+
+# Uploaded files
+uploads/
+
+# Environment variables
+.env
+
+# Logs
+*.log
