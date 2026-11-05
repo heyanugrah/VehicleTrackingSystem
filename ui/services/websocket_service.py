@@ -13,9 +13,11 @@ class ConnectionManager:
         self.active_connections[mac_address].append(websocket)
 
     def disconnect(self, websocket: WebSocket, mac_address: str):
-        self.active_connections[mac_address].remove(websocket)
-        if not self.active_connections[mac_address]:
-            del self.active_connections[mac_address]
+        if mac_address in self.active_connections:
+            if websocket in self.active_connections[mac_address]:
+                self.active_connections[mac_address].remove(websocket)
+            if not self.active_connections[mac_address]:
+                del self.active_connections[mac_address]
 
     async def broadcast_to_device(self, mac_address: str, message: dict):
         if mac_address in self.active_connections:

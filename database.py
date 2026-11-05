@@ -1,7 +1,12 @@
+from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 from urllib.parse import quote_plus
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+BASE_DIR = Path(__file__).resolve().parent
+
 
 class Settings(BaseSettings):
     db_password: str
@@ -11,7 +16,7 @@ class Settings(BaseSettings):
     db_name: str = "tracking_db" # Good practice to also make the DB name configurable
     secret_key: str
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(env_file=BASE_DIR/".env", env_file_encoding="utf-8",extra="ignore")
 
 settings = Settings()
 

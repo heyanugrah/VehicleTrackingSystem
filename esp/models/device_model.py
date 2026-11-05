@@ -1,3 +1,4 @@
+from pydantic import BaseModel
 from sqlalchemy import Column, Integer, String, Float, Boolean, ForeignKey, DateTime
 from sqlalchemy.sql import func
 from database import Base
@@ -22,3 +23,7 @@ class TrackingData(Base):
     longitude = Column(Float, nullable=False)
     speed = Column(Float, default=0.0)
     timestamp = Column(DateTime(timezone=True), server_default=func.now())
+
+# claim with macadress
+class ClaimRequest(BaseModel):
+    mac_address: str

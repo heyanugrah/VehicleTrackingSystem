@@ -8,3 +8,7 @@ PyJWT
 pymysql
 python-multipart
 websockets
+apscheduler
+chromadb
+sentence-transformers
+reportlab

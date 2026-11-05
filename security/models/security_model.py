@@ -3,6 +3,7 @@ from database import Base
 
 class  DBUser(Base):
     __tablename__ = "registered_users"
+    __table_args__ = {'extend_existing': True} #reuse the sametable
 
     id = Column(Integer, primary_key=True, index=True)
     # Add a length of 50 for username and email
