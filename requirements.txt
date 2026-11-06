@@ -12,3 +12,5 @@ apscheduler
 chromadb
 sentence-transformers
 reportlab
+langchain-ollama
+geopy

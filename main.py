@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from database import engine
 from esp.routes import device_route
 from gps.schedular.gps_schedular import start_scheduler, stop_scheduler
+from routers import llm_route
 from security.models.security_model import Base
 from security.routes.security_route import router as security_router
 from ui.routes import websocket_route
@@ -34,6 +35,7 @@ app.add_middleware(
 app.include_router(security_router)
 app.include_router(device_route.router)
 app.include_router(websocket_route.router)
+app.include_router(llm_route.router)
 
 # Create all tables in the database
 Base.metadata.create_all(bind=engine)

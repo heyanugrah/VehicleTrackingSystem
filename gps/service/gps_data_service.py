@@ -1,5 +1,7 @@
 from sqlalchemy import text
 from database import engine
+from sqlalchemy import text
+from database import engine
 
 
 # --------------------------------------------------
@@ -77,3 +79,33 @@ def fetch_active_devices():
         ).mappings().all()
 
     return [dict(record) for record in records]
+
+
+
+def device_belongs_to_user(device_id: int, user_id: int) -> bool:
+    """
+    Check whether a device belongs to the specified user.
+
+    Returns:
+        bool: True if the device belongs to the user, otherwise False.
+    """
+
+    query = text("""
+        SELECT EXISTS (
+            SELECT 1
+            FROM devices
+            WHERE id = :device_id
+              AND owner_id = :user_id
+        )
+    """)
+
+    with engine.connect() as connection:
+        result = connection.execute(
+            query,
+            {
+                "device_id": device_id,
+                "user_id": user_id
+            }
+        ).scalar()
+
+    return bool(result)
